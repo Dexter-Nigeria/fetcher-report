@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fetcha — Engineering Status Report</title>
-<meta name="description" content="Engineering status report for Fetcha: what shipped, what's open, and what's left before launch.">
+<title>Fetcha — Project Status Report</title>
+<meta name="description" content="A plain-language look at what's been built for Fetcha, what's still to do, and what's left before launch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -54,12 +54,11 @@
     line-height:1.5;
   }
   a{color:var(--primary-700);}
-  a:focus-visible, button:focus-visible, .tag:focus-visible{
+  a:focus-visible, button:focus-visible{
     outline:none; box-shadow:0 0 0 3px var(--primary-100); border-radius:6px;
   }
 
   h1,h2,h3,h4{font-family:var(--serif); letter-spacing:-0.01em; margin:0;}
-  code, .mono{font-family:var(--mono);}
 
   .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
 
@@ -105,7 +104,7 @@
   }
   .hero h1 em{font-style:italic; font-weight:400; color:var(--primary-700);}
   .hero p.lede{
-    max-width:600px; font-size:18px; color:var(--muted); margin-top:20px; line-height:1.55;
+    max-width:620px; font-size:18px; color:var(--muted); margin-top:20px; line-height:1.55;
   }
   .hero-meta{
     display:flex; flex-wrap:wrap; gap:22px; margin-top:28px;
@@ -115,14 +114,14 @@
   .hero-meta b{color:var(--ink); font-weight:600;}
 
   .stat-row{
-    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
     margin-top:48px; background:var(--border); border:1px solid var(--border);
     border-radius:var(--radius); overflow:hidden;
   }
   .stat{background:var(--surface); padding:22px 22px 20px;}
   .stat-num{font-family:var(--serif); font-size:34px; font-weight:600; color:var(--primary-700); line-height:1;}
   .stat-label{font-size:12.5px; color:var(--muted); margin-top:6px; font-weight:500;}
-  @media (max-width:760px){ .stat-row{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:760px){ .stat-row{grid-template-columns:1fr;} }
 
   /* ---------- Section shell ---------- */
   section{padding:64px 0;}
@@ -131,7 +130,6 @@
   .section-head .eyebrow{margin-bottom:16px;}
   .section-head h2{font-size:clamp(28px,4vw,38px); font-weight:600;}
   .section-head p{color:var(--muted); font-size:15.5px; margin-top:12px; line-height:1.6;}
-  hr.rule{border:none; border-top:1px solid var(--border); margin:0;}
 
   /* ---------- Pipeline signature ---------- */
   .pipeline-wrap{
@@ -184,7 +182,7 @@
     background:var(--ok-bg); color:var(--ok); text-transform:uppercase; letter-spacing:.03em;
   }
   .feature h3{font-size:23px; font-weight:600; margin-bottom:10px;}
-  .feature > div p{color:var(--muted); font-size:15px; line-height:1.65; margin:0 0 16px;}
+  .feature > div p{color:var(--muted); font-size:15.5px; line-height:1.7; margin:0 0 16px;}
   .feature-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:18px;}
   @media (max-width:760px){
     .feature{grid-template-columns:1fr;}
@@ -192,19 +190,11 @@
   }
   .subblock h4{
     font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--faint);
-    font-weight:700; margin-bottom:10px;
+    font-weight:700; margin-bottom:8px;
   }
-  .filelist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px;}
-  .filelist li{
-    font-family:var(--mono); font-size:12.5px; color:var(--ink);
-    background:var(--surface-2); border:1px solid var(--border);
-    padding:6px 10px; border-radius:8px; word-break:break-all;
-  }
-  .filelist li .fpath-note{display:block; font-family:var(--sans); color:var(--muted); font-size:12px; margin-top:2px;}
-  .notelist{margin:0; padding-left:18px; color:var(--muted); font-size:14px; line-height:1.6;}
-  .notelist li{margin-bottom:6px;}
+  .subblock p{margin:0; font-size:14.5px; color:var(--muted); line-height:1.6;}
   .callout{
-    margin-top:16px; padding:12px 14px; border-radius:10px; font-size:13.5px; line-height:1.55;
+    margin-top:16px; padding:14px 16px; border-radius:10px; font-size:14px; line-height:1.6;
     background:var(--warn-bg); color:var(--warn); border:1px solid rgba(180,83,9,.15);
   }
   .callout.info{background:var(--info-bg); color:var(--info); border-color:rgba(29,78,216,.15);}
@@ -215,15 +205,15 @@
     background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
     overflow:hidden; box-shadow:var(--shadow-sm);
   }
-  table{width:100%; border-collapse:collapse; font-size:14px;}
-  th,td{text-align:left; padding:13px 18px; vertical-align:top;}
+  table{width:100%; border-collapse:collapse; font-size:14.5px;}
+  th,td{text-align:left; padding:14px 18px; vertical-align:top;}
   thead th{
     font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--faint);
     background:var(--surface-2); border-bottom:1px solid var(--border); font-weight:700;
   }
   tbody tr{border-bottom:1px solid var(--border);}
   tbody tr:last-child{border-bottom:none;}
-  td.muted, span.muted{color:var(--muted);}
+  td.muted{color:var(--muted);}
   .pill{
     display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px;
     font-size:11.5px; font-weight:700; white-space:nowrap; text-transform:uppercase; letter-spacing:.02em;
@@ -231,8 +221,6 @@
   .pill::before{content:''; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.75;}
   .pill.ok{background:var(--ok-bg); color:var(--ok);}
   .pill.warn{background:var(--warn-bg); color:var(--warn);}
-  .pill.bad{background:var(--bad-bg); color:var(--bad);}
-  .pill.info{background:var(--info-bg); color:var(--info);}
   .pill.accent{background:var(--accent-bg); color:var(--accent);}
 
   /* ---------- Blocker groups ---------- */
@@ -252,24 +240,14 @@
   .bicon.violet{background:var(--accent-bg); color:var(--accent);}
   .bicon.amber{background:var(--warn-bg); color:var(--warn);}
   .blocker-card h4{font-size:16px; font-weight:700;}
-  .blocker-card ul{margin:0; padding-left:18px; font-size:14px; color:var(--muted); line-height:1.65;}
+  .blocker-card ul{margin:0; padding-left:18px; font-size:14.5px; color:var(--muted); line-height:1.7;}
   .blocker-card ul li{margin-bottom:8px;}
   .blocker-card ul li b{color:var(--ink);}
-
-  /* ---------- Footprint ---------- */
-  .footprint-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
-  @media (max-width:760px){ .footprint-grid{grid-template-columns:repeat(2,1fr);} }
-  .fp-card{
-    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm);
-    padding:18px;
-  }
-  .fp-card .fp-num{font-family:var(--serif); font-size:26px; font-weight:600; color:var(--primary-700);}
-  .fp-card .fp-label{font-size:12.5px; color:var(--muted); margin-top:4px;}
 
   /* ---------- Footer ---------- */
   footer{padding:48px 0 64px; border-top:1px solid var(--border);}
   footer .wrap{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;}
-  footer p{color:var(--faint); font-size:13px; margin:0; max-width:520px; line-height:1.6;}
+  footer p{color:var(--faint); font-size:13px; margin:0; max-width:540px; line-height:1.6;}
   .back-top{
     font-size:13px; font-weight:600; color:var(--primary-700); text-decoration:none;
     display:inline-flex; align-items:center; gap:6px;
@@ -294,11 +272,10 @@
       <b>Fetcha</b>
     </a>
     <nav class="topnav">
-      <a href="#shipped">Shipped</a>
-      <a href="#reliability">Reliability</a>
-      <a href="#open">Still open</a>
-      <a href="#blockers">Launch blockers</a>
-      <a href="#footprint">Footprint</a>
+      <a href="#shipped">What's new</a>
+      <a href="#reliability">Making it sturdier</a>
+      <a href="#open">Still to do</a>
+      <a href="#blockers">Before we can launch</a>
     </nav>
   </div>
 </div>
@@ -306,25 +283,23 @@
 <a id="top"></a>
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">ENGINEERING STATUS REPORT</span>
-    <h1>Where the <em>Fetcha</em> build<br>actually stands.</h1>
+    <span class="eyebrow">PROJECT STATUS REPORT</span>
+    <h1>Where <em>Fetcha</em> stands<br>right now.</h1>
     <p class="lede">
-      Warri's food-ordering &amp; delivery platform — restaurant orders relayed on WhatsApp,
-      Fetcha's own courier fleet, no app required on the restaurant side. This report covers
-      what shipped in the latest engineering pass, what's still open but non-blocking, and
-      exactly what stands between this build and a public launch.
+      A plain-language look at what's been built, what's changed for customers and
+      couriers, and exactly what's left before this can go live in Warri. No jargon —
+      if something needs explaining, it's explained.
     </p>
     <div class="hero-meta">
-      <span>📅 <b>23 July 2026</b></span>
+      <span>📅 <b>27 July 2026</b></span>
       <span>🏙️ <b>Warri &amp; Effurun, Delta State</b></span>
-      <span>🧱 <b>Backend · 2 mobile apps · Admin console</b></span>
+      <span>📱 <b>Customer app · Courier app · Ops dashboard</b></span>
     </div>
 
     <div class="stat-row">
-      <div class="stat"><div class="stat-num">6</div><div class="stat-label">Features shipped this pass</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Surfaces touched (API, courier, customer, admin)</div></div>
-      <div class="stat"><div class="stat-num">0</div><div class="stat-label">Backend migrations left unapplied</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Launch-blocking areas remaining</div></div>
+      <div class="stat"><div class="stat-num">6</div><div class="stat-label">New things customers and couriers can now do</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Behind-the-scenes fixes to make it more dependable</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Things left that need a decision, an account, or a signature</div></div>
     </div>
   </div>
 </header>
@@ -335,27 +310,27 @@
       <div class="pipeline">
         <div class="pstep done">
           <div class="dot"></div>
-          <div class="plabel">Core loop</div>
-          <span class="pstatus">COMPLETE</span>
-          <p class="pnote">Order → pay → WhatsApp → dispatch → deliver, proven end-to-end (build phases F0–F4).</p>
+          <div class="plabel">The basics work</div>
+          <span class="pstatus">DONE</span>
+          <p class="pnote">Order → pay → the restaurant gets it on WhatsApp → a courier delivers it. Proven, start to finish.</p>
         </div>
         <div class="pstep done">
           <div class="dot"></div>
-          <div class="plabel">Growth features</div>
-          <span class="pstatus">COMPLETE</span>
-          <p class="pnote">GPS, push, photos, support content, saved addresses, tipping — this session's scope.</p>
+          <div class="plabel">Nice-to-have features</div>
+          <span class="pstatus">DONE</span>
+          <p class="pnote">Live tracking, notifications, photos, help pages, saved addresses, tipping — all covered in this report.</p>
         </div>
         <div class="pstep current">
           <div class="dot"></div>
-          <div class="plabel">Launch prep</div>
+          <div class="plabel">Getting launch-ready</div>
           <span class="pstatus">IN PROGRESS</span>
-          <p class="pnote">Deployment, store submission, legal review, courier licensing — owner-only actions from here.</p>
+          <p class="pnote">Hosting it properly, submitting to app stores, legal paperwork, courier licensing — this part needs you, not more code.</p>
         </div>
         <div class="pstep todo">
           <div class="dot"></div>
           <div class="plabel">Live in Warri</div>
-          <span class="pstatus">NOT STARTED</span>
-          <p class="pnote">Public launch once the four blocker areas below are cleared.</p>
+          <span class="pstatus">NOT YET</span>
+          <p class="pnote">Once the four items near the bottom of this page are cleared.</p>
         </div>
       </div>
     </div>
@@ -365,25 +340,26 @@
 <section class="reveal">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">What Fetcha is</span>
-      <h2>One order, five moving parts.</h2>
+      <span class="eyebrow">A quick refresher</span>
+      <h2>How a Fetcha order actually works.</h2>
       <p>
-        A customer orders and pays in the app. The restaurant never touches a screen —
-        their copy of the order arrives as a prefilled WhatsApp message. Fetcha's ops team
-        drives the status forward from an admin console as the restaurant replies, and once
-        food is ready, Fetcha's own courier fleet (not a marketplace of third-party riders)
-        picks it up and delivers.
+        A customer orders and pays inside the app. The restaurant doesn't need any special
+        equipment or training — their copy of the order just shows up as a message on
+        WhatsApp, like any other message they'd get. Fetcha's own team then moves the order
+        along as the restaurant confirms and prepares it, and once it's ready, one of
+        Fetcha's own delivery riders (not a random third-party rider) picks it up and brings
+        it to the customer.
       </p>
     </div>
     <div class="table-card">
       <table>
-        <thead><tr><th>Part</th><th>Path</th><th>Stack</th></tr></thead>
+        <thead><tr><th>Part of Fetcha</th><th>What it's for</th></tr></thead>
         <tbody>
-          <tr><td><b>Backend API</b></td><td class="mono">/backend</td><td>Django + Django Ninja, PostgreSQL/PostGIS, Channels + Redis, Celery</td></tr>
-          <tr><td><b>Ops / admin console</b></td><td class="mono">/web/admin</td><td>React + Vite + TypeScript</td></tr>
-          <tr><td><b>Marketing website</b></td><td class="mono">/web/marketing</td><td>React + Vite + TypeScript</td></tr>
-          <tr><td><b>Customer app</b></td><td class="mono">/apps/customer</td><td>Flutter (Dart)</td></tr>
-          <tr><td><b>Courier app</b></td><td class="mono">/apps/courier</td><td>Flutter (Dart)</td></tr>
+          <tr><td><b>The engine room</b></td><td>Everything behind the scenes — takes orders, handles payments, keeps track of every delivery.</td></tr>
+          <tr><td><b>The ops dashboard</b></td><td>What Fetcha's own team uses to manage restaurants, orders, couriers, and payouts.</td></tr>
+          <tr><td><b>The marketing website</b></td><td>The public-facing site people find Fetcha through.</td></tr>
+          <tr><td><b>The customer app</b></td><td>What people use to browse restaurants, order, pay, and track delivery.</td></tr>
+          <tr><td><b>The courier app</b></td><td>What Fetcha's delivery riders use to go online, accept jobs, and get paid.</td></tr>
         </tbody>
       </table>
     </div>
@@ -393,47 +369,31 @@
 <section id="shipped" class="reveal">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Shipped this pass</span>
-      <h2>Six features, end to end.</h2>
-      <p>Each one touches the backend, at least one mobile app, and — where relevant — the admin console. No half-built features: every item below is wired from database to UI.</p>
+      <span class="eyebrow">What's new</span>
+      <h2>Six things that now actually work.</h2>
+      <p>Each one changes something a real customer, courier, or member of the ops team will notice — not just something under the hood.</p>
     </div>
 
     <!-- 1 -->
     <div class="feature">
-      <div class="feature-index"><span class="fi-num">01</span>Real-time<br>location<span class="feature-status">Shipped</span></div>
+      <div class="feature-index"><span class="fi-num">01</span>Live tracking<span class="feature-status">Done</span></div>
       <div>
-        <h3>Live GPS tracking, courier → customer</h3>
+        <h3>Couriers show up on the map for real now</h3>
         <p>
-          Couriers used to broadcast a single hardcoded point (Effurun Roundabout) for every
-          delivery. Dispatch matching and the customer's "live" map were both fiction. Now the
-          courier app streams a real, permission-gated position — both over REST (for dispatch
-          matching) and over the existing delivery WebSocket (for the customer's map) — and the
-          customer app renders it on a live Google Map alongside the restaurant and dropoff pins.
+          Before, the "live map" showing a courier's location was fake — every courier
+          appeared at the exact same spot on the map no matter where they actually were.
+          Now a courier's phone shares their real position, so customers can genuinely
+          watch their delivery get closer, and the system can correctly figure out which
+          courier is actually nearest to a new order.
         </p>
         <div class="feature-grid">
           <div class="subblock">
-            <h4>Backend</h4>
-            <p style="margin:0; font-size:14px;">No changes needed — <code>update_location</code> and the <code>courier_location</code> WebSocket broadcast already accepted real coordinates; they just never received any.</p>
+            <h4>For customers</h4>
+            <p>The order tracking screen now shows a real, moving dot for your courier, alongside the restaurant and your delivery address.</p>
           </div>
           <div class="subblock">
-            <h4>Courier app</h4>
-            <ul class="filelist">
-              <li>core/location_service.dart<span class="fpath-note">geolocator wrapper: permission checks + a 25m-distance-filtered position stream</span></li>
-              <li>features/courier/delivery_home_screen.dart<span class="fpath-note">hardcoded point removed; live stream drives REST + WS updates; resumes on app-lifecycle resume</span></li>
-            </ul>
-          </div>
-          <div class="subblock">
-            <h4>Customer app</h4>
-            <ul class="filelist">
-              <li>features/orders/order_screen.dart<span class="fpath-note">new live map: restaurant / dropoff / courier pins, updates on <code>courier_location</code> WS events</span></li>
-            </ul>
-          </div>
-          <div class="subblock">
-            <h4>Config &amp; permissions</h4>
-            <ul class="filelist">
-              <li>AndroidManifest.xml (courier)<span class="fpath-note">ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION</span></li>
-              <li>Info.plist (courier)<span class="fpath-note">NSLocationWhenInUseUsageDescription</span></li>
-            </ul>
+            <h4>For couriers</h4>
+            <p>The app now asks for location permission when you go online, and keeps sharing your position while you're online or on a delivery — nothing to configure.</p>
           </div>
         </div>
       </div>
@@ -441,180 +401,87 @@
 
     <!-- 2 -->
     <div class="feature">
-      <div class="feature-index"><span class="fi-num">02</span>Push<br>notifications<span class="feature-status">Shipped</span></div>
+      <div class="feature-index"><span class="fi-num">02</span>Notifications<span class="feature-status">Done</span></div>
       <div>
-        <h3>Order-status and new-delivery alerts</h3>
+        <h3>Phone notifications, even when the app isn't open</h3>
         <p>
-          Updates only ever reached a client while its WebSocket was open and the app was in
-          the foreground. Push now covers everything else: a customer gets notified as their
-          order moves through confirmed → preparing → ready → picked up → delivered, and a
-          courier gets notified the moment a nearby job appears — even backgrounded.
+          Before, you only found out about updates if you happened to have the app open at
+          the right moment. Now customers get a notification as their order moves along
+          (confirmed, being prepared, ready, on the way, delivered), and couriers get
+          notified the instant a nearby delivery becomes available — even if their phone is
+          in their pocket.
         </p>
-        <div class="feature-grid">
-          <div class="subblock">
-            <h4>Backend</h4>
-            <ul class="filelist">
-              <li>apps/accounts/push.py<span class="fpath-note">new — best-effort FCM sender, never breaks the request path that triggers it</span></li>
-              <li>apps/realtime/broadcast.py<span class="fpath-note">hooked pushes into the existing delivery_job / delivery_claimed / order_status broadcast points</span></li>
-            </ul>
-          </div>
-          <div class="subblock">
-            <h4>Both apps</h4>
-            <ul class="filelist">
-              <li>core/push_service.dart<span class="fpath-note">requests permission, saves/refreshes the FCM token, routes taps</span></li>
-              <li>main.dart<span class="fpath-note">registers the background message handler</span></li>
-            </ul>
-          </div>
-          <div class="subblock">
-            <h4>Courier-specific</h4>
-            <p style="margin:0; font-size:14px;">A <code>WidgetsBindingObserver</code> on the delivery-home screen now reconnects the socket, refreshes jobs, and reacquires GPS on app resume — closing the exact gap push notifications exist to cover.</p>
-          </div>
-          <div class="subblock">
-            <h4>Customer-specific</h4>
-            <p style="margin:0; font-size:14px;">Tapping a push opens the relevant order via a new app-level <code>rootNavigatorKey</code>.</p>
-          </div>
-        </div>
         <div class="callout">
-          <b>Manual step required:</b> enable the <b>Push Notifications</b> capability on both iOS
-          <code>Runner</code> targets in Xcode, and upload an APNs key to the Firebase console.
-          Android needs no extra setup.
+          <b>One setup step still needed:</b> to make notifications work fully on iPhones,
+          someone with access to the Apple developer account needs to turn on a setting
+          and upload a small security file. Android needs nothing extra.
         </div>
       </div>
     </div>
 
     <!-- 3 -->
     <div class="feature">
-      <div class="feature-index"><span class="fi-num">03</span>Menu &amp;<br>restaurant photos<span class="feature-status">Shipped</span></div>
+      <div class="feature-index"><span class="fi-num">03</span>Real photos<span class="feature-status">Done</span></div>
       <div>
-        <h3>Real photos instead of emoji placeholders</h3>
+        <h3>No more placeholder icons for restaurants and dishes</h3>
         <p>
-          Cards and menu tiles used emoji watermarks because there was no upload path for images
-          anywhere in the product. Rather than stand up S3 storage for this, uploads go straight
-          from the admin console's browser to the team's existing universal file-upload service —
-          the backend just stores the URL it hands back.
+          Restaurant cards and menu items used to show a generic food emoji because there
+          was no way to upload a real photo anywhere. Now, from the ops dashboard, someone
+          can upload an actual photo of a restaurant or a dish, and it shows up properly in
+          both apps.
         </p>
-        <div class="feature-grid">
-          <div class="subblock">
-            <h4>Backend</h4>
-            <ul class="filelist">
-              <li>apps/restaurants/models.py<span class="fpath-note"><code>MenuItem.image</code> / <code>Restaurant.logo</code>: ImageField → URLField (migration 0003)</span></li>
-              <li>apps/console/schemas.py, api.py, services.py<span class="fpath-note">image/logo now plain writable string fields on the existing PATCH endpoints — no dedicated upload endpoint needed</span></li>
-            </ul>
-          </div>
-          <div class="subblock">
-            <h4>Admin console</h4>
-            <ul class="filelist">
-              <li>pages/RestaurantDetail.tsx<span class="fpath-note">uploads directly to the universal file-upload service, then PATCHes the returned URL</span></li>
-              <li>.env.local<span class="fpath-note">upload-service URL + token</span></li>
-            </ul>
-          </div>
-          <div class="subblock">
-            <h4>Customer app</h4>
-            <ul class="filelist">
-              <li>core/media.dart<span class="fpath-note">resolves relative or absolute media URLs</span></li>
-              <li>restaurant_screen.dart, home_screen.dart<span class="fpath-note">dish photo thumbnails; restaurant cover photo replaces the gradient watermark when set</span></li>
-            </ul>
-          </div>
-        </div>
       </div>
     </div>
 
     <!-- 4 -->
     <div class="feature">
-      <div class="feature-index"><span class="fi-num">04</span>Help, Terms<br>&amp; Privacy<span class="feature-status">Shipped</span></div>
+      <div class="feature-index"><span class="fi-num">04</span>Help &amp; legal pages<span class="feature-status">Done</span></div>
       <div>
-        <h3>Real support content in both apps</h3>
+        <h3>A real help section, plus Terms and Privacy pages</h3>
         <p>
-          All three Settings tiles just showed a "Coming soon" snackbar. Both apps now have an
-          FAQ + direct-contact Help screen and full Terms/Privacy documents — tailored per app
-          (the courier version covers independent-contractor status, KYC, and payouts instead of
-          order/refund language).
+          The "Help", "Terms of Service", and "Privacy Policy" buttons in both apps used to
+          just say "Coming soon." They now open a proper help section (common questions,
+          plus a way to message, call, or email support) and full Terms/Privacy pages —
+          written specifically for a food delivery app in Warri, not generic filler.
         </p>
-        <div class="feature-grid">
-          <div class="subblock">
-            <h4>Both apps</h4>
-            <ul class="filelist">
-              <li>features/account/legal_content.dart, legal_screen.dart<span class="fpath-note">structured ToS + Privacy sections, reusable renderer</span></li>
-              <li>features/account/help_screen.dart<span class="fpath-note">FAQ accordion + WhatsApp / call / email contact tiles</span></li>
-              <li>core/config.dart<span class="fpath-note">placeholder support contact constants</span></li>
-            </ul>
-          </div>
-        </div>
         <div class="callout">
-          <b>Not legal advice.</b> The Terms/Privacy text is genuine, specific placeholder
-          boilerplate — not filler — but it needs a lawyer's review before real users see it,
-          particularly the independent-contractor language for couriers and Nigeria Data
-          Protection Act specifics.
+          <b>Important:</b> the Terms and Privacy text is a solid first draft, but it still
+          needs a lawyer to check it over before real customers see it — especially the
+          parts about couriers being independent contractors, and how location data is
+          handled.
         </div>
       </div>
     </div>
 
     <!-- 5 -->
     <div class="feature">
-      <div class="feature-index"><span class="fi-num">05</span>Saved address<br>manager<span class="feature-status">Shipped</span></div>
+      <div class="feature-index"><span class="fi-num">05</span>Saved addresses<span class="feature-status">Done</span></div>
       <div>
-        <h3>A real "manage my addresses" screen</h3>
+        <h3>Customers can now save and manage their addresses</h3>
         <p>
-          The backend (<code>SavedPlace</code> model, full CRUD API) and one-tap checkout chips
-          already existed — checkout could <em>add</em> an address but nothing could view or
-          remove one outside that flow. This closes that gap.
+          You could already save an address like "Home" while checking out, but there was
+          no way to see all your saved addresses in one place, or delete an old one.
+          There's now a dedicated screen for that under Settings.
         </p>
-        <div class="feature-grid">
-          <div class="subblock">
-            <h4>Customer app</h4>
-            <ul class="filelist">
-              <li>features/account/addresses_screen.dart<span class="fpath-note">new — list, add (via existing address search), and remove saved addresses</span></li>
-              <li>settings_screen.dart<span class="fpath-note">new "Saved addresses" tile under Account</span></li>
-            </ul>
-          </div>
-          <div class="subblock">
-            <h4>Backend / API</h4>
-            <p style="margin:0; font-size:14px;">No changes — <code>addPlace</code> / <code>deletePlace</code> / <code>myPlaces</code> already existed and were simply unused outside checkout.</p>
-          </div>
-        </div>
       </div>
     </div>
 
     <!-- 6 -->
     <div class="feature">
-      <div class="feature-index"><span class="fi-num">06</span>Courier<br>tipping<span class="feature-status">Shipped</span></div>
+      <div class="feature-index"><span class="fi-num">06</span>Tipping couriers<span class="feature-status">Done</span></div>
       <div>
-        <h3>Tips, paid upfront, 100% to the courier</h3>
+        <h3>Customers can now tip — and couriers keep every kobo of it</h3>
         <p>
-          A customer picks a tip amount at checkout; it rides in the same Paystack charge as the
-          rest of the order (no second payment flow) and passes to the courier untouched —
-          Fetcha takes no cut of it. Building this surfaced that couriers had no earnings screen
-          at all, despite the backend endpoint existing, so that got built too.
+          At checkout, customers can now add a tip for their courier, paid at the same time
+          as the rest of the order — no separate payment step. The full tip goes straight
+          to the courier; Fetcha takes no cut of it at all.
         </p>
-        <div class="feature-grid">
-          <div class="subblock">
-            <h4>Backend</h4>
-            <ul class="filelist">
-              <li>apps/orders/models.py<span class="fpath-note"><code>Order.tip</code> (migration 0003), included in <code>total</code></span></li>
-              <li>apps/payments/services.py<span class="fpath-note"><code>_split_fees</code>: tip added to <code>courier_net</code> in full, bypassing commission</span></li>
-              <li>apps/accounts/services.py<span class="fpath-note"><code>courier_earnings</code> fixed to report tips as their own line rather than distorting the commission math</span></li>
-            </ul>
-          </div>
-          <div class="subblock">
-            <h4>Customer app</h4>
-            <ul class="filelist">
-              <li>features/cart/cart_screen.dart<span class="fpath-note">tip chips (No tip / ₦200 / ₦500 / ₦1,000), folded into the charged total</span></li>
-              <li>features/orders/order_screen.dart<span class="fpath-note">shows a "Courier tip" line when present</span></li>
-            </ul>
-          </div>
-          <div class="subblock">
-            <h4>Courier app — new</h4>
-            <ul class="filelist">
-              <li>features/courier/earnings_screen.dart<span class="fpath-note">new — Today/Week/All-time: delivery fees, tips, commission, net</span></li>
-            </ul>
-          </div>
-        </div>
-        <div class="callout info">
-          <b>Technical note:</b> sending/reading <code>tip</code> needed either regenerating the
-          Dart API client (requires Java, unavailable in this environment) or a raw HTTP
-          workaround. Order creation and the tip read-back use direct calls against the same
-          endpoints the typed client would use — a no-op cleanup once the client is regenerated.
-        </div>
+        <p>
+          Building this also revealed that couriers had no way to actually see their
+          earnings anywhere in the app, even though the numbers existed behind the scenes.
+          That's fixed too — couriers now have an Earnings screen showing delivery fees,
+          tips, Fetcha's share, and their net pay, for today, this week, or all time.
+        </p>
       </div>
     </div>
 
@@ -624,122 +491,72 @@
 <section id="reliability" class="reveal">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Reliability pass</span>
-      <h2>A follow-up audit, not new features.</h2>
+      <span class="eyebrow">Making it sturdier</span>
+      <h2>Fixing things that would break under real-world use.</h2>
       <p>
-        A deliberate pass looking for what breaks under real conditions — dropped
-        connections, unclaimed orders, multi-worker production — rather than what's
-        missing from the feature list. Four issues found, four fixed.
+        After the six features above, we went back through looking specifically for things
+        that could quietly go wrong once real people are using this — not new features,
+        just making the existing ones more dependable.
       </p>
     </div>
 
     <!-- 7 -->
     <div class="feature">
-      <div class="feature-index"><span class="fi-num">07</span>Stuck-order<br>recovery<span class="feature-status">Shipped</span></div>
+      <div class="feature-index"><span class="fi-num">07</span>Stuck orders<span class="feature-status">Fixed</span></div>
       <div>
-        <h3>A "ready" order with no courier no longer sits forever</h3>
+        <h3>An order can no longer sit forgotten with no courier</h3>
         <p>
-          Dispatch tried a normal radius, then widened once if nobody was nearby —
-          and that was it. If still nobody claimed it, the order just sat in
-          <code>ready</code> indefinitely with nobody aware. Now a scheduled task
-          re-broadcasts stuck orders every 2 minutes after a 5-minute grace period,
-          and flags them for ops.
+          Before, if a restaurant marked an order ready and no courier picked it up quickly,
+          nothing else happened — the order would just sit there, with no one told about
+          it. Now the system automatically tries again every couple of minutes to find a
+          courier, and flags it clearly on the ops dashboard so a real person can step in
+          and call someone if it's taking too long.
         </p>
-        <div class="feature-grid">
-          <div class="subblock">
-            <h4>Backend</h4>
-            <ul class="filelist">
-              <li>apps/orders/tasks.py<span class="fpath-note">new <code>rebroadcast_stuck_orders</code> Celery task — re-runs dispatch, writes a <code>dispatch_stalled</code> audit event</span></li>
-              <li>fetcha/celery.py<span class="fpath-note">added to the beat schedule, every 2 minutes</span></li>
-              <li>apps/console/api.py<span class="fpath-note"><code>orders/live</code> now returns a <code>stalled</code> flag per order</span></li>
-            </ul>
-          </div>
-          <div class="subblock">
-            <h4>Admin console</h4>
-            <ul class="filelist">
-              <li>pages/Orders.tsx<span class="fpath-note">red "⚠ stalled" badge on the live board — no digging into the timeline required</span></li>
-            </ul>
-          </div>
-          <div class="subblock">
-            <h4>Tests — new</h4>
-            <ul class="filelist">
-              <li>test_flow.py<span class="fpath-note">fresh orders untouched; backdated ones re-broadcast + flagged; claimed orders never flagged</span></li>
-            </ul>
-          </div>
-        </div>
       </div>
     </div>
 
     <!-- 8 -->
     <div class="feature">
-      <div class="feature-index"><span class="fi-num">08</span>WebSocket<br>resilience<span class="feature-status">Shipped</span></div>
+      <div class="feature-index"><span class="fi-num">08</span>Dropped connections<span class="feature-status">Fixed</span></div>
       <div>
-        <h3>Dropped connections now reconnect themselves</h3>
+        <h3>A moment of bad signal no longer means silence</h3>
         <p>
-          The shared socket wrapper in both apps had no reconnect logic at all —
-          a network blip or the OS suspending sockets in the background meant
-          silence until the screen was manually reopened. It now retries with
-          exponential backoff (1s → 30s, resetting on a healthy message) and
-          exposes the same stream throughout, so no caller code had to change.
+          The live connection that powers order tracking and courier job alerts had no way
+          to recover if it dropped — a brief loss of signal, or a phone's screen turning
+          off, could mean a customer or courier stopped getting live updates until they
+          closed and reopened the app. It now reconnects on its own automatically.
         </p>
-        <div class="feature-grid">
-          <div class="subblock">
-            <h4>Both apps</h4>
-            <ul class="filelist">
-              <li>core/ws.dart<span class="fpath-note">auto-reconnect with backoff, drop-in compatible with every existing <code>.stream.listen(...)</code></span></li>
-            </ul>
-          </div>
-          <div class="subblock">
-            <h4>Courier-specific cleanup</h4>
-            <p style="margin:0; font-size:14px;">Removed a manual reconnect-on-app-resume added in the previous pass — it would now race with the socket's own auto-reconnect and risk two live connections. Resume now only refreshes the job list and GPS.</p>
-          </div>
-        </div>
       </div>
     </div>
 
     <!-- 9 -->
     <div class="feature">
-      <div class="feature-index"><span class="fi-num">09</span>Rate limiting,<br>hardened<span class="feature-status">Shipped</span></div>
+      <div class="feature-index"><span class="fi-num">09</span>Spam protection<span class="feature-status">Confirmed &amp; strengthened</span></div>
       <div>
-        <h3>Correcting the record — it already existed</h3>
+        <h3>Protection against abuse was already there — now it's reliable at scale</h3>
         <p>
-          Flagged in the earlier audit as "couldn't find an implementation" — that
-          was a miss on my part. Django Ninja's built-in throttling was already
-          applied API-wide (30/min anonymous, 240/min authenticated). What it
-          actually lacked was a shared cache backend: without one, Django falls
-          back to per-process memory, so behind multiple production workers the
-          <em>effective</em> limit silently multiplies by worker count.
+          The system already limits how many times someone can hit things like the login
+          screen in a short period, to stop it being spammed or attacked. What it was
+          missing was a shared way of keeping count once Fetcha is running on more than one
+          server at once — without that fix, the protection would have quietly become
+          weaker exactly when it mattered most (once the app is popular enough to need more
+          servers).
         </p>
-        <div class="feature-grid">
-          <div class="subblock">
-            <h4>Backend</h4>
-            <ul class="filelist">
-              <li>fetcha/settings.py<span class="fpath-note">added a Redis-backed <code>CACHES</code> setting — no new dependency, <code>redis</code> was already installed for Channels</span></li>
-            </ul>
-          </div>
-        </div>
       </div>
     </div>
 
     <!-- 10 -->
     <div class="feature">
-      <div class="feature-index"><span class="fi-num">10</span>Money-math<br>test coverage<span class="feature-status">Shipped</span></div>
+      <div class="feature-index"><span class="fi-num">10</span>Checking the money math<span class="feature-status">Added</span></div>
       <div>
-        <h3>The tip fee-split now has a test that would have caught the bug</h3>
+        <h3>Automatic checks on how tips and pay are calculated</h3>
         <p>
-          Nothing shipped from the previous pass had test coverage. The tip
-          fee-split logic in particular — exactly the kind of arithmetic where a
-          sign error silently mispays someone — now has one that asserts
-          commission is unaffected by tip size and net reconciles correctly.
+          Anything that touches how much money someone gets paid deserves extra scrutiny.
+          There are now automatic checks specifically confirming that a courier's tip is
+          never accidentally reduced, mixed up with Fetcha's commission, or lost — so if
+          anyone changes this logic later, a mistake gets caught immediately instead of
+          quietly underpaying someone.
         </p>
-        <div class="feature-grid">
-          <div class="subblock">
-            <h4>Tests — new</h4>
-            <ul class="filelist">
-              <li>test_earnings.py<span class="fpath-note"><code>test_tip_goes_entirely_to_courier_net</code>, <code>test_no_tip_still_reconciles</code></span></li>
-            </ul>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -749,33 +566,33 @@
 <section id="open" class="reveal">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Still open</span>
-      <h2>Not blocking, but worth knowing about.</h2>
-      <p>Small gaps and cleanup items that surfaced while building the above. None of these stop a launch.</p>
+      <span class="eyebrow">Still to do</span>
+      <h2>Small gaps — none of them stop a launch.</h2>
+      <p>Things worth knowing about, but nobody's blocked on any of these.</p>
     </div>
     <div class="table-card">
       <table>
-        <thead><tr><th>Item</th><th>Status</th><th>Notes</th></tr></thead>
+        <thead><tr><th>What</th><th>Status</th><th>What it means</th></tr></thead>
         <tbody>
           <tr>
-            <td><b>Notification preferences</b></td>
+            <td><b>Notification settings</b></td>
             <td><span class="pill warn">Not started</span></td>
-            <td class="muted">The Settings → Notifications tile in both apps still shows "Coming soon" — push itself works, but there's no per-category opt-out yet.</td>
+            <td class="muted">Notifications work, but there's no way yet for someone to turn off specific types (e.g. "just don't notify me about promotions").</td>
           </tr>
           <tr>
-            <td><b>OpenAPI client regeneration</b></td>
-            <td><span class="pill info">Recommended</span></td>
-            <td class="muted">Run <code>export_openapi</code> + <code>generate.sh</code> so <code>tip</code>, <code>image</code>, <code>logo</code>, and <code>fcm_token</code> get proper typed access in the Dart/TS clients instead of raw calls.</td>
+            <td><b>Some developer housekeeping</b></td>
+            <td><span class="pill accent">Recommended</span></td>
+            <td class="muted">A couple of things were connected using a quick, working shortcut rather than the fully "proper" way. It works correctly today; a developer should tidy it up at some point so future changes are easier.</td>
           </tr>
           <tr>
-            <td><b>Restaurant logo removal</b></td>
+            <td><b>Removing a restaurant's photo</b></td>
             <td><span class="pill warn">Minor gap</span></td>
-            <td class="muted">Menu items can have their photo cleared; the restaurant-level logo can only be uploaded or replaced, not removed, in the admin console.</td>
+            <td class="muted">A menu item's photo can be removed from the dashboard; a restaurant's main photo can currently only be replaced, not removed outright.</td>
           </tr>
           <tr>
-            <td><b>Courier push deep-link</b></td>
+            <td><b>Tapping a delivery notification</b></td>
             <td><span class="pill accent">Polish</span></td>
-            <td class="muted">Tapping a "new delivery" push refreshes the job pool but doesn't open that specific job directly.</td>
+            <td class="muted">Tapping a "new delivery available" notification opens the app and refreshes the list, but doesn't jump straight to that specific delivery yet.</td>
           </tr>
         </tbody>
       </table>
@@ -786,21 +603,21 @@
 <section id="blockers" class="reveal">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Launch blockers</span>
-      <h2>What only you can move forward.</h2>
-      <p>Everything below needs a decision, an account, or a signature — none of it can be resolved by writing more code.</p>
+      <span class="eyebrow">Before we can launch</span>
+      <h2>What only you can move forward from here.</h2>
+      <p>Everything below needs a decision, a signature, or an account — none of it is something that can be solved by writing more code.</p>
     </div>
 
     <div class="blocker-grid">
       <div class="blocker-card">
         <div class="bhead">
           <span class="bicon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6" y2="6"/><line x1="6" y1="18" x2="6" y2="18"/></svg></span>
-          <h4>Infrastructure</h4>
+          <h4>Getting it hosted properly</h4>
         </div>
         <ul>
-          <li><b>Production deployment</b> — host, domain, HTTPS, managed Postgres/Redis, Celery in prod, live <code>PAYSTACK_SECRET_KEY</code>. Everything currently runs on a dev machine.</li>
-          <li><b>Firebase console</b> — enable Email/Password + Apple auth providers; upload an APNs key for iOS push.</li>
-          <li><b>Xcode capability</b> — enable "Push Notifications" on both iOS <code>Runner</code> targets (entitlements files exist; the Xcode-side capability toggle doesn't).</li>
+          <li>Right now everything runs on a single development computer. It needs to move to a proper hosting service, with a real domain name and a live connection to the payment provider.</li>
+          <li>Two settings need turning on in the account used for logins and notifications (email sign-in, Apple sign-in, and a security key for iPhone notifications).</li>
+          <li>A setting needs enabling inside Apple's development tool so notifications work properly on iPhones.</li>
         </ul>
       </div>
 
@@ -810,49 +627,34 @@
           <h4>Legal &amp; trust</h4>
         </div>
         <ul>
-          <li><b>Legal review</b> — the Terms of Service and Privacy Policy are genuine, specific placeholder text, not filler, but need a lawyer's pass before real users see them.</li>
-          <li><b>Real support contact info</b> — the WhatsApp number, phone, and email in both apps' Help screens are placeholders.</li>
-          <li><b>Data-protection specifics</b> — confirm Nigeria Data Protection Act obligations for how location and KYC data are handled.</li>
+          <li>Have a lawyer review the Terms of Service and Privacy Policy before real customers see them.</li>
+          <li>Swap the placeholder phone number, WhatsApp number, and email in the Help section for the real ones.</li>
+          <li>Confirm the app is handling location and ID data the way Nigerian data-protection law requires.</li>
         </ul>
       </div>
 
       <div class="blocker-card">
         <div class="bhead">
           <span class="bicon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>
-          <h4>Regulatory</h4>
+          <h4>Legally allowed to deliver</h4>
         </div>
         <ul>
-          <li><b>NIPOST state courier licence</b> — required to legally operate the delivery fleet in Delta State.</li>
-          <li><b>CAC registration</b> — corporate registration prerequisite for the above; see <code>docs/12-WARRI-MARKET-RESEARCH.md</code> §7 for cost and process detail already researched.</li>
+          <li>A courier licence from NIPOST is required to legally run a delivery fleet in Delta State.</li>
+          <li>Registering the business with the Corporate Affairs Commission is a prerequisite for that licence — the cost and process are already researched and written up separately.</li>
         </ul>
       </div>
 
       <div class="blocker-card">
         <div class="bhead">
           <span class="bicon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg></span>
-          <h4>App &amp; Play Store</h4>
+          <h4>App Store &amp; Play Store</h4>
         </div>
         <ul>
-          <li><b>Bundle ID rename</b> — iOS bundle IDs are still <code>com.orbitride.*</code> from before the ride-hailing → food-delivery pivot; renaming means new Firebase iOS apps + fresh <code>GoogleService-Info.plist</code> files.</li>
-          <li><b>App Store Connect</b> — need the ASC Issuer ID to submit for TestFlight/App Store review.</li>
-          <li><b>Play Store listing</b> — store copy, screenshots, and content rating questionnaire.</li>
+          <li>The app's internal technical name still refers to the earlier ride-hailing idea rather than Fetcha, from before the pivot to food delivery — that needs to be properly renamed before submitting to the app stores, which is a bit of setup work.</li>
+          <li>Submitting to Apple's App Store needs an account identifier only the Apple developer account owner has.</li>
+          <li>The Play Store listing needs its own store description, screenshots, and a content rating questionnaire filled out.</li>
         </ul>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="footprint" class="tight reveal">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Repository footprint</span>
-      <h2>Where this pass touched the codebase.</h2>
-    </div>
-    <div class="footprint-grid">
-      <div class="fp-card"><div class="fp-num">3</div><div class="fp-label">Backend migrations added</div></div>
-      <div class="fp-card"><div class="fp-num">~38</div><div class="fp-label">Backend + app files edited or created</div></div>
-      <div class="fp-card"><div class="fp-num">6</div><div class="fp-label">New screens across both apps</div></div>
-      <div class="fp-card"><div class="fp-num">4</div><div class="fp-label">New Flutter/npm dependencies</div></div>
     </div>
   </div>
 </section>
@@ -860,11 +662,11 @@
 <footer>
   <div class="wrap">
     <p>
-      Generated from an engineering session covering GPS tracking, push notifications, photo
-      uploads, support content, saved addresses, and courier tipping on top of the existing
-      Fetcha build (phases F0–F4, per <code>HANDOVER.md</code>), plus a follow-up reliability
-      pass covering stuck-order recovery, WebSocket resilience, rate-limit hardening, and
-      money-math test coverage. Figures are approximate.
+      This covers a round of new features (live tracking, notifications, photos, help
+      pages, saved addresses, tipping) plus a follow-up pass making the app more dependable
+      under real-world conditions (stuck orders, dropped connections, spam protection,
+      and checks on the money math), on top of the core ordering and delivery flow that
+      was already working before this.
     </p>
     <a class="back-top" href="#top">↑ Back to top</a>
   </div>
